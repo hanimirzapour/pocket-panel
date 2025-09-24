@@ -8,23 +8,30 @@
       </div>
     </div>
     <div class="flex items-center">
-      <div class="border-e border-neutral-content px-6 mx-6">
+      <LanguageChanger />
+
+      <div class="border-x border-neutral-content px-6 mx-6">
         <ThemeToggle />
       </div>
 
-      <LogoutIcon class="cursor-pointer" />
+      <LogoutIcon class="cursor-pointer" :class="{ 'rotate-180': !uiStore.isRtl }" />
     </div>
   </header>
 </template>
 
 <script setup lang="ts">
 import { defineEmits } from "vue";
+import { useUiStore } from "@/stores/ui";
 
 import LogoutIcon from "../icons/LogoutIcon.vue";
 import MenuIcon from "../icons/MenuIcon.vue";
 import ThemeToggle from "./ThemeToggle.vue";
+import LanguageChanger from "./LanguageChanger.vue";
 
 const emit = defineEmits(["toggleSidebar"]);
+
+const uiStore = useUiStore();
+
 const toggle = () => {
   emit("toggleSidebar");
 };

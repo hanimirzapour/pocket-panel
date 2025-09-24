@@ -20,7 +20,7 @@
             exact-active-class="bg-primary text-white"
           >
             <component :is="item.icon" class="w-5 h-5" />
-            <span v-if="isOpen || isMobile" class="ms-4">{{ item.label }}</span>
+            <span v-if="isOpen || isMobile" class="ms-4">{{ $t(item.label) }}</span>
           </RouterLink>
         </li>
       </ul>
@@ -32,11 +32,14 @@
 import { ref, markRaw, defineProps, computed } from "vue";
 import HomeIcon from "../icons/HomeIcon.vue";
 import PocketIcon from "../icons/PocketIcon.vue";
+import { useUiStore } from "@/stores/ui";
 
 const props = defineProps<{
   isOpen: boolean;
   isMobile: boolean;
 }>();
+
+const uiStore = useUiStore();
 
 const items = ref([
   { icon: markRaw(HomeIcon), label: "Home", path: "/" },
@@ -47,7 +50,13 @@ const sidebarClasses = computed(() => {
   const base = "transition-all duration-300 ease-in-out ms-3 rounded-lg bg-base-100";
   if (props.isMobile) {
     const mobileBase = "fixed top-4 bottom-4 w-64 z-50";
-    const transform = props.isOpen ? "left-1" : "-left-67";
+    const transform = props.isOpen
+      ? uiStore.isRtl
+        ? "right-1"
+        : "left-1"
+      : uiStore.isRtl
+      ? "-right-67"
+      : "-left-67";
     return [base, mobileBase, transform].join(" ");
   } else {
     const desktopBase = "my-4";
