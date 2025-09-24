@@ -6,7 +6,9 @@
       <div @click="toggle" class="cursor-pointer">
         <MenuIcon />
       </div>
+      <span class="font-medium">{{ today }}</span>
     </div>
+
     <div class="flex items-center">
       <LanguageChanger />
 
@@ -22,6 +24,7 @@
 <script setup lang="ts">
 import { defineEmits } from "vue";
 import { useUiStore } from "@/stores/ui";
+import { useDate } from "@/composables/useDate";
 
 import LogoutIcon from "../icons/LogoutIcon.vue";
 import MenuIcon from "../icons/MenuIcon.vue";
@@ -31,6 +34,7 @@ import LanguageChanger from "./LanguageChanger.vue";
 const emit = defineEmits(["toggleSidebar"]);
 
 const uiStore = useUiStore();
+const { today } = useDate();
 
 const toggle = () => {
   emit("toggleSidebar");
