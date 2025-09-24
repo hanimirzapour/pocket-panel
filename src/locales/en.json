@@ -1,5 +1,13 @@
 {
   "Home": "home",
-  "Pockets": "pockets",
-  "Welcome text": "Welcome to NoRahand Panel."
+  "Welcome text": "Welcome to NoRahand Panel.",
+  "Profile": "profile",
+  "Email": "email",
+  "Phone": "phone number",
+  "National code": "national code",
+  "Gender": "gender",
+  "Mr": "Mr",
+  "Miss": "Miss",
+  "Edit Profile": "Edit Profile",
+  "Pockets": "pockets"
 }
