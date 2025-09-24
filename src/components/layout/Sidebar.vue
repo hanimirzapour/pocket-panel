@@ -1,11 +1,8 @@
 <template>
-  <aside
-    class="transition-all duration-300 ease-in-out ms-3 rounded-lg bg-base-100 my-4"
-    :class="isOpen ? 'w-64' : 'w-20'"
-  >
+  <aside :class="sidebarClasses">
     <div
       class="flex items-center justify-between p-4 border-b border-gray-700"
-      :class="[!isOpen ? 'justify-center' : '']"
+      :class="[!isOpen && !isMobile ? 'justify-center' : '']"
     >
       <span class="font-bold">لوگو</span>
     </div>
@@ -23,7 +20,7 @@
             exact-active-class="bg-primary text-white"
           >
             <component :is="item.icon" class="w-5 h-5" />
-            <span v-if="isOpen" class="ms-4">{{ item.label }}</span>
+            <span v-if="isOpen || isMobile" class="ms-4">{{ item.label }}</span>
           </RouterLink>
         </li>
       </ul>
@@ -32,16 +29,30 @@
 </template>
 
 <script setup lang="ts">
-import { ref, markRaw, defineProps } from "vue";
+import { ref, markRaw, defineProps, computed } from "vue";
 import HomeIcon from "../icons/HomeIcon.vue";
 import PocketIcon from "../icons/PocketIcon.vue";
 
 const props = defineProps<{
   isOpen: boolean;
+  isMobile: boolean;
 }>();
 
 const items = ref([
   { icon: markRaw(HomeIcon), label: "Home", path: "/" },
   { icon: markRaw(PocketIcon), label: "Pockets", path: "/pocket/admin" },
 ]);
+
+const sidebarClasses = computed(() => {
+  const base = "transition-all duration-300 ease-in-out ms-3 rounded-lg bg-base-100";
+  if (props.isMobile) {
+    const mobileBase = "fixed top-4 bottom-4 w-64 z-50";
+    const transform = props.isOpen ? "left-1" : "-left-67";
+    return [base, mobileBase, transform].join(" ");
+  } else {
+    const desktopBase = "my-4";
+    const width = props.isOpen ? "w-64" : "w-20";
+    return [base, desktopBase, width].join(" ");
+  }
+});
 </script>
