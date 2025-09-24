@@ -7,7 +7,13 @@
         <MenuIcon />
       </div>
     </div>
-    <LogoutIcon class="cursor-pointer" />
+    <div class="flex items-center">
+      <div class="border-e border-neutral-content px-6 mx-6">
+        <ThemeToggle />
+      </div>
+
+      <LogoutIcon class="cursor-pointer" />
+    </div>
   </header>
 </template>
 
@@ -16,6 +22,7 @@ import { defineEmits } from "vue";
 
 import LogoutIcon from "../icons/LogoutIcon.vue";
 import MenuIcon from "../icons/MenuIcon.vue";
+import ThemeToggle from "./ThemeToggle.vue";
 
 const emit = defineEmits(["toggleSidebar"]);
 const toggle = () => {
