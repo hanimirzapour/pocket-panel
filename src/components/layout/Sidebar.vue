@@ -1,16 +1,16 @@
 <template>
   <aside :class="sidebarClasses">
     <div
-      class="flex items-center justify-between p-4 border-b border-gray-700"
+      class="flex items-center justify-between border-b border-gray-700 py-6 px-4"
       :class="[!isOpen && !isMobile ? 'justify-center' : '']"
     >
-      <span class="font-bold">لوگو</span>
+      <UserCard :user="user" />
     </div>
 
     <nav class="flex-1 overflow-y-auto">
       <ul>
         <li
-          v-for="(item, index) in items"
+          v-for="(item, index) in sidebarItems"
           :key="index"
           class="flex items-center gap-2 mx-3 p-2"
         >
@@ -30,9 +30,11 @@
 
 <script setup lang="ts">
 import { ref, markRaw, defineProps, computed } from "vue";
-import HomeIcon from "../icons/HomeIcon.vue";
-import PocketIcon from "../icons/PocketIcon.vue";
+import { storeToRefs } from "pinia";
+import { sidebarItems } from "@/data/sidebarItems";
 import { useUiStore } from "@/stores/ui";
+import { useUserStore } from "@/stores/user";
+import UserCard from "../ui/userCard.vue";
 
 const props = defineProps<{
   isOpen: boolean;
@@ -41,10 +43,8 @@ const props = defineProps<{
 
 const uiStore = useUiStore();
 
-const items = ref([
-  { icon: markRaw(HomeIcon), label: "Home", path: "/" },
-  { icon: markRaw(PocketIcon), label: "Pockets", path: "/pocket/admin" },
-]);
+const userStore = useUserStore();
+const { user } = storeToRefs(userStore);
 
 const sidebarClasses = computed(() => {
   const base = "transition-all duration-300 ease-in-out ms-3 rounded-lg bg-base-100";
