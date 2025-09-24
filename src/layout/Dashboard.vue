@@ -1,6 +1,6 @@
 <template>
   <div class="flex h-screen bg-base-200">
-    layout
+    <Sidebar />
 
     <main>
       <router-view />
@@ -8,4 +8,6 @@
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+import Sidebar from "@/components/layout/Sidebar.vue";
+</script>
