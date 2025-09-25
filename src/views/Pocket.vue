@@ -13,7 +13,6 @@ const pocketStore = usePocketStore();
 
 onMounted(() => {
   pocketStore.fetchList();
-  pocketStore.fetchLookups();
   pocketStore.fetchStatistics();
 });
 </script>

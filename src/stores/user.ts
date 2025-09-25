@@ -12,7 +12,7 @@ export const useUserStore = defineStore("user", () => {
   async function fetchUser() {
     try {
       user.value = await getUserInfo();
-    } catch (err) {
+    } catch (err: any) {
       toast.show(err.message, 'error');
     }
   }
