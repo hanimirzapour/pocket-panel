@@ -1,7 +1,10 @@
 <template>
-  <div class="cursor-pointer" @click="toggleTheme">
-    <component :is="isDark ? SunIcon : MoonIcon" />
-  </div>
+  <label class="swap swap-rotate">
+    <input type="checkbox" v-model="isDark" @click="toggleTheme" />
+
+    <sun-icon class="swap-on fill-current" />
+    <moon-icon class="swap-off fill-current" />
+  </label>
 </template>
 
 <script setup lang="ts">
