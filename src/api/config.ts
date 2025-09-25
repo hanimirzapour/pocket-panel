@@ -1,4 +1,5 @@
 import axios, { type AxiosInstance } from 'axios'
+import { useToastStore } from "@/stores/toast";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL
 
@@ -23,5 +24,27 @@ http.interceptors.request.use(
  },
  (error) => Promise.reject(error)
 )
+
+http.interceptors.response.use(
+  (response) => {
+    const toast = useToastStore();
+    const res = response.data;
+
+    if (res.status) {
+      return res;
+    }
+
+    const errorMessage = res.message || "خطای ناشناخته رخ داد";
+    toast.show(errorMessage, 'error');
+
+    return Promise.reject(new Error(errorMessage));
+  },
+  (error) => {
+    const toast = useToastStore();
+    toast.show("ارتباط با سرور برقرار نشد", 'error');
+    return Promise.reject(error);
+  }
+);
+
 
 export default http
