@@ -47,7 +47,8 @@ const userStore = useUserStore();
 const { user } = storeToRefs(userStore);
 
 const sidebarClasses = computed(() => {
-  const base = "transition-all duration-300 ease-in-out ms-3 rounded-lg bg-base-100";
+  const base =
+    "transition-all duration-300 ease-in-out ms-3 rounded-lg bg-base-100 shadow";
   if (props.isMobile) {
     const mobileBase = "fixed top-4 bottom-4 w-64 z-50";
     const transform = props.isOpen

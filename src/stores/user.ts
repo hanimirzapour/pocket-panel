@@ -15,8 +15,6 @@ export const useUserStore = defineStore("user", () => {
     } catch (err) {
       toast.show(err.message, 'error');
     }
-
-
   }
 
   return { user, fetchUser };

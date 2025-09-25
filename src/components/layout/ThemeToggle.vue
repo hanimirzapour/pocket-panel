@@ -23,7 +23,7 @@ const getInitialTheme = () => {
 const isDark = ref(getInitialTheme());
 
 const setTheme = (dark: boolean) => {
-  const themeName = dark ? "dark" : "cupcake";
+  const themeName = dark ? "dark" : "garden";
   document.documentElement.setAttribute("data-theme", themeName);
   localStorage.setItem("theme", dark ? "dark" : "light");
 };
