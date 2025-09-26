@@ -1,16 +1,13 @@
 import api from '@/api/config';
-
-export interface Statistics {
- suggestions: number;
- complaints: number;
- requests: number;
-}
+import type { StatisticsResponse, Statistics } from '@/types/pockets';
 
 export const getStatistics = async (): Promise<Statistics> => {
-  const res = await api.get('/test1.php?r=statistics');
-  if (!res.data.statistics) {
-    throw new Error(res.data.message);
+  const response = await api.get<StatisticsResponse>('/test1.php?r=statistics');
+  const res = response.data.data
+  
+  if (!res.statistics) {
+    throw new Error(res.message);
   }
 
-  return res.data.statistics;
+  return res.statistics;
 };

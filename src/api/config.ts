@@ -31,7 +31,7 @@ http.interceptors.response.use(
     const res = response.data;
 
     if (res.status) {
-      return res;
+      return response;
     }
 
     const errorMessage = res.message || "خطای ناشناخته رخ داد";

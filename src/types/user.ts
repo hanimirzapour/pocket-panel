@@ -9,3 +9,11 @@ export interface User {
   nationalCode: string;
   phoneNumber: string;
 }
+
+export interface UserResponse {
+  status: boolean;
+  data: {
+    message: string;
+    user: User;
+  };
+}

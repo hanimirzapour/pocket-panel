@@ -1,15 +1,13 @@
 import api from '@/api/config';
+import type { LookupsResponse, Lookups } from '@/types/lookup';
 
-export interface PocketType {
- id: number;
- name: string;
-}
-
-export const getLookups = async (): Promise<PocketType[]> => {
-  const res = await api.get('/test1.php?r=lookups');
-  if (!res.data.lookups) {
-    throw new Error(res.data.message);
+export const getLookups = async (): Promise<Lookups> => {
+  const response = await api.get<LookupsResponse>('/test1.php?r=lookups');
+  const res = response.data.data
+  
+  if (!res.lookups) {
+    throw new Error(res.message);
   }
 
-  return res.data.lookups;
+  return res.lookups;
 };
