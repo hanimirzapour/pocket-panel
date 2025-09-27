@@ -2,7 +2,7 @@
   <div>
     <StatSection />
 
-    <PocketTable class="mt-8 mb-4" />
+    <PocketTable class="mt-8" />
   </div>
 </template>
 

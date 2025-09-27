@@ -8,9 +8,9 @@
       @click="toggleSidebar"
     ></div>
 
-    <main class="flex-1">
+    <main class="flex-1 flex flex-col">
       <HeaderBar @toggleSidebar="toggleSidebar" />
-      <div class="mb-4 mx-3">
+      <div class="mb-4 mx-3 overflow-y-auto">
         <router-view />
       </div>
     </main>

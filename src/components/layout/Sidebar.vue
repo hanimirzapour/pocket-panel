@@ -4,7 +4,7 @@
       class="flex items-center justify-between border-b border-gray-700 py-6 px-4"
       :class="[!isOpen && !isMobile ? 'justify-center' : '']"
     >
-      <UserCard :user="user" />
+      <UserCard :user="user" :hidden-name="!isOpen && !isMobile" />
     </div>
 
     <nav class="flex-1 overflow-y-auto">
@@ -48,7 +48,7 @@ const { user } = storeToRefs(userStore);
 
 const sidebarClasses = computed(() => {
   const base =
-    "transition-all duration-300 ease-in-out ms-3 rounded-lg bg-base-100 shadow";
+    "transition-[width,transform] duration-300 ease-in-out ms-3 rounded-lg bg-base-100 shadow";
   if (props.isMobile) {
     const mobileBase = "fixed top-4 bottom-4 w-64 z-50";
     const transform = props.isOpen
