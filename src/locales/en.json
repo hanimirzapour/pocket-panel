@@ -19,5 +19,12 @@
   "Time": "Time",
   "Actions": "Actions",
   "Details": "Details",
-  "Reply": "Reply"
+  "Reply": "Reply",
+  "Return": "Return",
+  "Submit": "Submit",
+  "Enter your answer": "Enter your answer",
+  "required": "This field is required",
+  "minChar": "Minimum {count} characters required",
+  "maxChar": "Maximum {count} characters allowed",
+  "reply sent successfully": "reply sent successfully"
 }

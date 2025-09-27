@@ -19,6 +19,11 @@ const router = createRouter({
           component: () => import('@/views/Pocket.vue'),
         },
         {
+          path: "/pocket/admin/:id/answer",
+          name: "answer",
+          component: () => import('@/views/Answer.vue'),
+        },
+        {
           path: '/profile',
           name: 'Profile',
           component: () => import('@/views/Profile.vue'),

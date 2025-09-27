@@ -1,4 +1,3 @@
-// stores/lookups.ts
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import { getLookups } from "@/api/lookups";

@@ -19,5 +19,12 @@
   "Time": "زمان ثبت",
   "Actions": "عملیات",
   "Details": "جزئیات",
-  "Reply": "پاسخ"
+  "Reply": "پاسخ",
+  "Return": "بازگشت",
+  "Submit": "ثبت",
+  "Enter your answer": "پاسخ خود را وارد کنید...",
+  "required": "این فیلد الزامی است",
+  "minChar": "حداقل کاراکتر {count} است",
+  "maxChar": "حداکثر کاراکتر {count} است",
+  "reply sent successfully": "پاسخ با موفقیت ارسال شد"
 }

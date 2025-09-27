@@ -16,7 +16,7 @@ export function useDate() {
     return now.toLocaleDateString(ui.lang === "fa" ? "fa-IR" : "en-US", options);
   });
 
-  const formatDate = (dateStr: string): string => {
+  const formatDate = (dateStr: string, showWeekDay = false): string => {
     const date = new Date(`${dateStr} ${ui.lang === "fa" ? "" : "Z"}`);
     const options: Intl.DateTimeFormatOptions = {
       year: "numeric",
@@ -25,6 +25,7 @@ export function useDate() {
       hour: "2-digit",
       minute: "2-digit",
       timeZone: "Asia/Tehran",
+      weekday: showWeekDay ? "short" : undefined,
     };
 
     return date.toLocaleString(ui.lang === "fa" ? "fa-IR" : "en-US", options)

@@ -36,14 +36,14 @@
           <td>
             <PocketActions
               :pocket="pocket"
-              @reply="$emit('reply', $event)"
+              @reply="goToAnswer"
               @details="openDetailsModal"
             />
           </td>
         </tr>
       </tbody>
 
-      <tfoot>
+      <tfoot v-if="totalPages">
         <tr>
           <td :colspan="columns.length + 2" class="p-4">
             <div class="flex justify-center">
@@ -54,7 +54,7 @@
       </tfoot>
     </table>
 
-    <DetailsModal v-model="showModal" :pocket="selectedPocket" />
+    <DetailsModal v-model="showModal" :pocket="selectedPocket" @close="clearPocket" />
   </div>
 </template>
 
@@ -70,27 +70,34 @@ import { TYPE_REQUEST, typeColors, type Pocket } from "@/types/pockets";
 import { useLookupsStore } from "@/stores/lookups";
 import { useDate } from "@/composables/useDate";
 import { useI18n } from "vue-i18n";
+import { useRouter } from "vue-router";
 
 const pocketStore = usePocketStore();
-const { pockets, currentPage, perPage, totalPages, selectedType } = storeToRefs(pocketStore);
+const { pockets, currentPage, perPage, totalPages, selectedType, selectedPocket } = storeToRefs(pocketStore);
+const { setPocket, clearPocket } = pocketStore;
 
 const lookupsStore = useLookupsStore();
 const { state } = storeToRefs(lookupsStore);
 
 const { formatDate } = useDate();
 const { t } = useI18n();
+const router = useRouter();
 
 const showModal = ref(false);
-const selectedPocket = ref<Pocket>();
 
 const filterItems = (val:number = 0) => {
    selectedType.value = val
 }
 
 const openDetailsModal = (pocket: Pocket) => {
-  selectedPocket.value = pocket;
+  setPocket(pocket)
   showModal.value = true;
 };
+
+const goToAnswer = (pocket: Pocket) => {
+  setPocket(pocket)
+  router.push(`/pocket/admin/${pocket.id}/answer`);
+}
 
 const columns = [
   {
