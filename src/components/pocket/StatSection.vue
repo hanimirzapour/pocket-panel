@@ -1,5 +1,5 @@
 <template>
-  <div class="flex gap-4 justify-center mt-8">
+  <div class="flex flex-col md:flex-row gap-4 justify-center mt-8">
     <StatCard
       v-for="stat in statsList"
       :key="stat.label"

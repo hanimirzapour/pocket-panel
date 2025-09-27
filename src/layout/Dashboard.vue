@@ -1,6 +1,6 @@
 <template>
   <div class="flex h-screen bg-base-200">
-    <Sidebar :is-mobile="isMobile" :is-open="isOpen" />
+    <Sidebar :is-mobile="isMobile" :is-open="isOpen" @toggleSidebar="toggleSidebar" />
 
     <div
       v-if="isMobile && isOpen"
@@ -10,7 +10,7 @@
 
     <main class="flex-1 flex flex-col">
       <HeaderBar @toggleSidebar="toggleSidebar" />
-      <div class="mb-4 mx-3 overflow-y-auto">
+      <div class="px-3 py-4 overflow-auto max-w-[100vw]">
         <router-view />
       </div>
     </main>

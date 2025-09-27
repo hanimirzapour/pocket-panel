@@ -18,6 +18,7 @@
             :to="item.path"
             class="w-100 flex items-center rounded-lg cursor-pointer hover:bg-primary p-2"
             exact-active-class="bg-primary text-white"
+            @click="onLinkClick"
           >
             <component :is="item.icon" class="w-5 h-5" />
             <span v-if="isOpen || isMobile" class="ms-4">{{ $t(item.label) }}</span>
@@ -29,7 +30,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, markRaw, defineProps, computed } from "vue";
+import { ref, markRaw, defineProps, computed, defineEmits } from "vue";
 import { storeToRefs } from "pinia";
 import { sidebarItems } from "@/data/sidebarItems";
 import { useUiStore } from "@/stores/ui";
@@ -41,10 +42,18 @@ const props = defineProps<{
   isMobile: boolean;
 }>();
 
+const emit = defineEmits(["toggleSidebar"]);
+
 const uiStore = useUiStore();
 
 const userStore = useUserStore();
 const { user } = storeToRefs(userStore);
+
+const onLinkClick = () => {
+  if (props.isMobile) {
+    emit("toggleSidebar");
+  }
+};
 
 const sidebarClasses = computed(() => {
   const base =

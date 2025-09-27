@@ -14,6 +14,6 @@ import type { User } from "@/types/user";
 
 defineProps<{
   user: User | null;
-  hiddenName: boolean;
+  hiddenName?: boolean;
 }>();
 </script>
