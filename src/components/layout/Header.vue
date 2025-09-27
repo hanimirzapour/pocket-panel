@@ -9,7 +9,7 @@
       <span class="font-medium">{{ today }}</span>
     </div>
 
-    <div class="flex items-center">
+    <div class="hidden lg:flex items-center">
       <LanguageChanger />
 
       <div class="border-x border-neutral-content px-6 mx-6">
@@ -18,16 +18,38 @@
 
       <LogoutIcon class="cursor-pointer" :class="{ 'rotate-180': !uiStore.isRtl }" />
     </div>
+
+    <div class="lg:hidden relative">
+      <div class="dropdown dropdown-end">
+        <div tabindex="1" role="button" class="btn btn-ghost rounded-field px-0">
+          <DotverticallIcon class="w-5 h-5" />
+        </div>
+        <ul
+          tabindex="1"
+          class="menu dropdown-content bg-base-200 rounded-box z-1 mt-4 w-52 p-2 shadow-sm"
+        >
+          <li><LanguageChanger /></li>
+          <li><ThemeToggle /></li>
+          <li>
+            <div>
+              <LogoutIcon :class="{ 'rotate-180': !uiStore.isRtl }" class="w-5 h-5" />
+              <span>{{ $t("Logout") }}</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
   </header>
 </template>
 
 <script setup lang="ts">
-import { defineEmits } from "vue";
+import { defineEmits, ref } from "vue";
 import { useUiStore } from "@/stores/ui";
 import { useDate } from "@/composables/useDate";
 
 import LogoutIcon from "../icons/LogoutIcon.vue";
 import MenuIcon from "../icons/MenuIcon.vue";
+import DotverticallIcon from "../icons/DotverticallIcon.vue";
 import ThemeToggle from "./ThemeToggle.vue";
 import LanguageChanger from "./LanguageChanger.vue";
 

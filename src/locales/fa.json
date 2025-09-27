@@ -26,5 +26,8 @@
   "required": "این فیلد الزامی است",
   "minChar": "حداقل کاراکتر {count} است",
   "maxChar": "حداکثر کاراکتر {count} است",
-  "reply sent successfully": "پاسخ با موفقیت ارسال شد"
+  "reply sent successfully": "پاسخ با موفقیت ارسال شد",
+  "Logout": "خروج",
+  "Light": "روشن",
+  "Dark": "تاریک"
 }

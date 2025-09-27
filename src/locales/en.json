@@ -26,5 +26,8 @@
   "required": "This field is required",
   "minChar": "Minimum {count} characters required",
   "maxChar": "Maximum {count} characters allowed",
-  "reply sent successfully": "reply sent successfully"
+  "reply sent successfully": "reply sent successfully",
+  "Logout": "Logout",
+  "Light": "Light",
+  "Dark": "Dark"
 }

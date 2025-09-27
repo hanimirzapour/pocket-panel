@@ -1,10 +1,15 @@
 <template>
-  <label class="swap swap-rotate">
-    <input type="checkbox" v-model="isDark" @click="toggleTheme" />
+  <div>
+    <label class="swap swap-rotate">
+      <input type="checkbox" v-model="isDark" @click="toggleTheme" />
 
-    <sun-icon class="swap-on fill-current" />
-    <moon-icon class="swap-off fill-current" />
-  </label>
+      <sun-icon class="swap-on fill-current" />
+      <moon-icon class="swap-off fill-current" />
+    </label>
+    <span class="lg:hidden" @click="toggleTheme">{{
+      $t(isDark ? "Light" : "Dark")
+    }}</span>
+  </div>
 </template>
 
 <script setup lang="ts">
