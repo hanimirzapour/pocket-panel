@@ -13,15 +13,22 @@ export function useDate() {
       day: "2-digit",
     };
 
-    if (ui.lang === "fa") {
-      (options as any).calendar = "persian";
-    }
-
-    return now.toLocaleDateString(
-      ui.lang === "fa" ? "fa-IR" : "en-US",
-      options
-    );
+    return now.toLocaleDateString(ui.lang === "fa" ? "fa-IR" : "en-US", options);
   });
 
-  return { today };
+  const formatDate = (dateStr: string): string => {
+    const date = new Date(`${dateStr} ${ui.lang === "fa" ? "" : "Z"}`);
+    const options: Intl.DateTimeFormatOptions = {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Tehran",
+    };
+
+    return date.toLocaleString(ui.lang === "fa" ? "fa-IR" : "en-US", options)
+  };
+
+  return { today, formatDate };
 }

@@ -3,7 +3,7 @@ import { useToastStore } from "@/stores/toast";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL
 
-const DEFAULT_TIMEOUT = 10000
+const DEFAULT_TIMEOUT = 50000
 
 const http: AxiosInstance = axios.create({
  baseURL: BASE_URL,

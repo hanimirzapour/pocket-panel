@@ -12,5 +12,12 @@
   "Pockets": "pockets",
   "criticism": "Criticism",
   "request": "Request",
-  "suggestion": "Suggestion"
+  "suggestion": "Suggestion",
+  "Title": "Title",
+  "Type": "Type",
+  "Description": "Text",
+  "Time": "Time",
+  "Actions": "Actions",
+  "Details": "Details",
+  "Reply": "Reply"
 }

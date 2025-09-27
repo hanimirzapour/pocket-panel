@@ -10,7 +10,14 @@
   "female": "خانم",
   "Edit Profile": "ویرایش پروفایل",
   "Pockets": "پاکت‌ها",
-  "criticism": "انتقادات",
-  "request": "درخواست‌ها",
-  "suggestion": "پیشنهادات"
+  "criticism": "انتقاد",
+  "request": "درخواست‌",
+  "suggestion": "پیشنهاد",
+  "Title": "عنوان",
+  "Type": "نوع",
+  "Description": "شرح",
+  "Time": "زمان ثبت",
+  "Actions": "عملیات",
+  "Details": "جزئیات",
+  "Reply": "پاسخ"
 }
