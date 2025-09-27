@@ -1,5 +1,5 @@
 <template>
-  <div class="toast toast-top toast-end">
+  <div class="toast toast-top toast-end z-100">
     <div v-for="toast in toasts.list" :key="toast.id">
       <div
         v-show="toast.visible"
